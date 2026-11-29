@@ -21,8 +21,8 @@ object productora{
         asistentes.add(asistente)
     }
 
-    // Bonifica a todos los asistentes que sean vips
-    method bonificarVips(){
+    // Bonifica a todos los asistentes, dependiendo del abono que tengan
+    method bonificarAsistentes(){
         asistentes.forEach({asistente => asistente.bonificar()})
     }
 

@@ -2,17 +2,16 @@ import entrada.Entrada
 import productora.productora
 
 class Asistente{
-    const tipoAbono
-    var descuento = 0
+    var abono
     const historialDeEntradas = []
     var dineroDisponible
 
-    // Devuelve el descuento segun el tipo de abono
-    method descuento() = if (tipoAbono == "vip") descuento else 0
+    // Devuelve el descuento segun el abono que tenga el asistente
+    method descuento() = abono.descuento()
 
-    // Aumenta un 1% el descuento si el abono es vip
+    // Define la bonificación por el abono
     method bonificar() {
-        if (tipoAbono == "vip") descuento += 0.01
+        abono.bonificar()
     }
 
     // Verifica si puede comprar una entrada y sus efectos
@@ -28,9 +27,9 @@ class Asistente{
 
     // Determina el abono final de la entrada
     method abonarEntrada(entrada) {
-        const abono = entrada.precioAlPublico() * (1 - self.descuento())  // Calculo del abono final
+        const monto = entrada.precioAlPublico() * (1 - self.descuento())  // Calculo del monto final
         productora.cobrarEntrada(entrada)                        // La productora registra la venta
-        dineroDisponible -= abono                               // Resta el valor del abono al dinero disponible
+        dineroDisponible -= monto                               // Resta el valor del monto al dinero disponible
     }
 
     // Devuelve todas las entradas del año anterior
